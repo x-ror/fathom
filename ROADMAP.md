@@ -41,9 +41,7 @@ This document outlines the planned evolution of **fathom** from `0.1.0` to a sta
 - Optional `language : String?` field on `Fathom::Match`.
 - Single-byte detection rebuilt on a Crystal port of [chardetng](https://github.com/hsivonen/chardetng) 1.0.0 (MIT, tables CC0), verified against upstream; `IBM437`/`IBM850`/`IBM852`/`MACINTOSH`/`X-MAC-CYRILLIC`/`KOI8-R` use byte-class tables derived from chardetng's by character. `ISO-8859-13` is its own encoding; visual Hebrew (`ISO-8859-8`) is reported as `WINDOWS-1255` when that decodes it. `ISO-8859-15` was not added.
 
-## `0.5.0` — Multi-Byte Encodings (CJK), `ISO-2022-JP`, BOM-less `UTF-32` & Fuzz Testing
-
-Done (in `CHANGELOG.md` `[Unreleased]`):
+## `0.5.0` — Multi-Byte Encodings (CJK), `ISO-2022-JP`, BOM-less `UTF-32` & Fuzz Testing (Released)
 
 - Held-out accuracy benchmark (`tools/heldout.cr`) on the uchardet and chardetng test suites, scored by decode equivalence.
 - Short-input accuracy: Mac Roman vs CP850 case rule, a better non-scoring fallback, and per-language bigram models settling Latin near-ties.
@@ -51,7 +49,7 @@ Done (in `CHANGELOG.md` `[Unreleased]`):
 - chardetng's MIT license shipped as `LICENSE-chardetng`.
 - BOM-less `UTF-32LE` / `UTF-32BE` detection (omitting error-prone NUL-less `UTF-16`).
 - WHATWG multi-byte indexes and allocation-free `Shift_JIS`, `EUC-JP`, `EUC-KR`, `Big5`, `gb18030`/`GBK` and `ISO-2022-JP` decoders, matching encoding_rs step by step.
-- chardetng's CJK (`GBK`, `EUC-JP`, `EUC-KR`, `Shift_JIS`, `Big5`) and `ISO-2022-JP` candidates ported over those decoders, matching unmodified chardetng; `Fathom.detect` doesn't report CJK or `ISO-2022-JP` yet.
+- chardetng's CJK (`GBK`, `EUC-JP`, `EUC-KR`, `Shift_JIS`, `Big5`) and `ISO-2022-JP` candidates ported over those decoders, matching unmodified chardetng (reporting from `Fathom.detect` landed in the following step).
 - `Fathom.detect` reports `SHIFT_JIS`, `EUC-JP`, `ISO-2022-JP`, `EUC-KR`, `GBK` and `BIG5` (with `ja`/`ko`/`zh` language), accepting a character cut at the end of the sample; Japanese, Korean and Chinese (simplified and traditional) articles in `corpus/` and the CI gate.
 - Fuzz and property specs (`spec/fuzz_spec.cr`) over random, mutated and truncated input.
 
